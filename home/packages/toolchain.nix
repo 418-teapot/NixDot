@@ -18,6 +18,7 @@ in {
     [
       # LLVM / C/C++
       libllvm
+      lit
       llvm
       lld
       mold
