@@ -55,7 +55,15 @@ in {
         "pi-acp" = {type = "registry";};
       };
     };
-    extensions = ["nix" "nu" "toml" "git-firefly" "material-icon-theme" "scala"];
+    extensions = [
+      "git-firefly"
+      "make"
+      "material-icon-theme"
+      "nix"
+      "nu"
+      "toml"
+      "scala"
+    ];
   };
 
   home.packages = pkgs.lib.optionals (!isDarwin) [
