@@ -7,3 +7,9 @@ fetch.url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v
 src.webpage = "https://api.github.com/repos/wimpysworld/sidra/releases?per_page=100"
 src.regex = "releases/download/([0-9][0-9.]*)/Sidra-linux-x86_64\\.AppImage\""
 fetch.url = "https://github.com/wimpysworld/sidra/releases/download/$ver/Sidra-linux-x86_64.AppImage"
+
+[zotero]
+# Stable version only shows up in the Location header of this 302, not in the body.
+src.httpheader = "https://www.zotero.org/download/client/dl?channel=release&platform=linux-x86_64"
+src.regex = "Zotero-([0-9][0-9.]*)_linux-x86_64\\.tar\\.xz"
+fetch.url = "https://download.zotero.org/client/release/$ver/Zotero-$ver_linux-x86_64.tar.xz"

@@ -22,4 +22,12 @@
       sha256 = "sha256-jip87nDTVxudIThGVsZ3bnuZU32YPMfjEug0y48mKA0=";
     };
   };
+  zotero = {
+    pname = "zotero";
+    version = "10.0.10";
+    src = fetchurl {
+      url = "https://download.zotero.org/client/release/10.0.10/Zotero-10.0.10_linux-x86_64.tar.xz";
+      sha256 = "sha256-Ky+/MAsyZOYqistdlEaWABw/9mMZNGIM5fC5Yh6FNU0=";
+    };
+  };
 }

@@ -23,7 +23,6 @@
     nvfetcher
     remmina
     wl-clipboard
-    zotero
   ];
 
   imports = [
@@ -39,5 +38,6 @@
     ./packages/texlive.nix
     ./packages/toolchain.nix
     ./packages/zed.nix
+    ./packages/zotero-bin.nix
   ];
 }
