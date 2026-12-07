@@ -7,7 +7,7 @@
   home = {
     username = "cambricon";
     homeDirectory = "/home/cambricon/";
-    stateVersion = "26.05";
+    stateVersion = "26.11";
   };
 
   targets.genericLinux.enable = true;

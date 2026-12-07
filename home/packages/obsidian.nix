@@ -6,7 +6,7 @@
   sources = pkgs.callPackage ../../_sources/generated.nix {};
   s = sources.obsidian;
 
-  extracted = pkgs.appimageTools.extractType2 {
+  extracted = pkgs.appimageTools.extract {
     pname = s.pname;
     version = s.version;
     inherit (s) src;

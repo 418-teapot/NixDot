@@ -6,7 +6,7 @@
   home = {
     username = "teapot";
     homeDirectory = "/Users/teapot";
-    stateVersion = "26.05";
+    stateVersion = "26.11";
   };
 
   programs.git.settings.user = {
