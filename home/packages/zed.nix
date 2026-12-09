@@ -62,6 +62,7 @@ in {
     };
     extensions = [
       "git-firefly"
+      "lean4"
       "make"
       "material-icon-theme"
       "nix"
