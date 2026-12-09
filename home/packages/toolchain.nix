@@ -13,13 +13,14 @@
     install.registry = "https://registry.npmmirror.com";
   };
   javaPackage = pkgs.graalvmPackages.graalvm-ce;
+  llvmPackages = pkgs.rustc.passthru.llvmPackages;
 in {
   home.packages = with pkgs;
     [
       # LLVM / C/C++
-      libllvm
+      llvmPackages.libllvm
+      llvmPackages.llvm
       lit
-      llvm
       lld
       mold
       # Rust
