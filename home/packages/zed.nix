@@ -51,6 +51,11 @@ in {
         };
       };
       agent_servers = {
+        antigravity = {
+          type = "custom";
+          command = "agy";
+          args = ["acp" "--agent" "dolphin" "--dangerously-skip-permissions"];
+        };
         opencode = {type = "registry";};
         "pi-acp" = {type = "registry";};
       };
