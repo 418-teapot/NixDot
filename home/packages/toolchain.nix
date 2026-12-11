@@ -5,18 +5,32 @@
   ...
 }: let
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
-  # bun reads its global config from $XDG_CONFIG_HOME/.bunfig.toml if that env
-  # var is exported, otherwise from $HOME/.bunfig.toml. home-manager's
-  # programs.bun module only writes the XDG path, so bun ignores it in contexts
-  # where $XDG_CONFIG_HOME isn't set. Write both paths to cover every runtime.
   bunfig = {
     install.registry = "https://registry.npmmirror.com";
   };
   javaPackage = pkgs.graalvmPackages.graalvm-ce;
   llvmPackages = pkgs.rustc.passthru.llvmPackages;
+  leanPackage =
+    if isDarwin
+    then
+      pkgs.symlinkJoin {
+        name = "lean4-wrapped-${pkgs.lean4.version}";
+        paths = [pkgs.lean4];
+        nativeBuildInputs = [pkgs.makeWrapper];
+        postBuild = ''
+          for bin in lean lake leanc; do
+            if [ -e "$out/bin/$bin" ]; then
+              wrapProgram "$out/bin/$bin" \
+                --set-default LEAN_CC "${pkgs.stdenv.cc}/bin/cc"
+            fi
+          done
+        '';
+      }
+    else pkgs.lean4;
 in {
   home.packages = with pkgs;
     [
+      editorconfig-checker
       # LLVM / C/C++
       llvmPackages.libllvm
       llvmPackages.llvm
@@ -38,7 +52,7 @@ in {
       # Scheme
       chez
       # Lean
-      lean4
+      leanPackage
       # Lua
       stylua
       # Scala
