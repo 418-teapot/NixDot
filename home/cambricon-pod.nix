@@ -4,8 +4,8 @@
   ...
 }: {
   home = {
-    username = "root";
-    homeDirectory = "/root";
+    username = "wangshuo2";
+    homeDirectory = "/home/wangshuo2";
     stateVersion = "26.11";
   };
 
