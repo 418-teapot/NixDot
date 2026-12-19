@@ -13,5 +13,7 @@
     openfpgaloader
     # 仿真
     verilator
+    # 物理版图
+    openroad
   ];
 }
